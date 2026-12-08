@@ -463,13 +463,20 @@ export default function ProjectsPage() {
             </div>
           </div>
 
-          <LabeledInput
-            label={`Type "${deleting?.name ?? ""}" to confirm`}
-            required
-            value={deleteConfirmText}
-            onChange={(e) => setDeleteConfirmText(e.target.value)}
-            placeholder={deleting?.name ?? ""}
-          />
+        <LabeledInput
+        label={`Type "${deleting?.name ?? ""}" to confirm`}
+        required
+        value={deleteConfirmText}
+        onChange={(e) => setDeleteConfirmText(e.target.value)}
+        placeholder={deleting?.name ?? ""}
+        autoFocus
+        autoComplete="off"
+        autoCorrect="off"
+        autoCapitalize="off"
+        spellCheck={false}
+        inputMode="text"
+        onPaste={(e) => e.preventDefault()}
+      />
 
           {err && <Alert tone="red">{err}</Alert>}
 
